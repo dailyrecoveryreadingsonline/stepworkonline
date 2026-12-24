@@ -9,6 +9,26 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#1e3a8a" />
   <title>Big Book Sponsorship Workstation — Local-First 12-Step Companion</title>
+  <meta name="description" content="A free, private, local-first 12-Step sponsorship companion and Big Book workstation for sponsors and sponsees. Work Steps 1–12, track sobriety milestones, complete Step 4 inventory, and share encrypted updates." />
+  <meta name="keywords" content="Big Book sponsorship, 12-Step companion, AA Step 4 inventory, sobriety counter, sponsor sponsee app, Alcoholics Anonymous workbook, local-first recovery tool" />
+  <link rel="canonical" href="https://stepwork.online/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Big Book Sponsorship Workstation — Local-First 12-Step Companion" />
+  <meta property="og:description" content="A free, private, local-first 12-Step sponsorship companion and Big Book workstation for sponsors and sponsees." />
+  <meta property="og:url" content="https://stepwork.online/" />
+  <meta property="og:site_name" content="Big Book Sponsorship Workstation" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Big Book Sponsorship Workstation — Local-First 12-Step Companion" />
+  <meta name="twitter:description" content="Work the 12 Steps, track clean dates, complete Step 4 inventory, and share encrypted updates with your sponsor." />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
   <link id="dynamicAppManifest" rel="manifest" href="" />
   <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
   <link id="desktopFaviconLink" rel="icon" type="image/svg+xml" href="" />
@@ -399,16 +419,21 @@
 
   <main id="appWorkspace"></main>
 
-  <footer style="max-width:1060px; margin:0 auto; padding:1.25rem 1.25rem 2.25rem; text-align:center; display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem;">
-    <button type="button" class="btn btn-secondary" data-action="open-companion-apps-modal">
-      Companion Apps
-    </button>
-    <button type="button" class="btn btn-secondary" data-action="open-book-links-modal">
-      Read Our Book
-    </button>
-    <button type="button" class="btn btn-secondary" data-action="open-donations-modal">
-      Donations
-    </button>
+  <footer style="max-width:1060px; margin:0 auto; padding:1.25rem 1.25rem 2.25rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:0.85rem;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem;">
+      <button type="button" class="btn btn-secondary" data-action="open-companion-apps-modal">
+        Companion Apps
+      </button>
+      <button type="button" class="btn btn-secondary" data-action="open-book-links-modal">
+        Read Our Book
+      </button>
+      <button type="button" class="btn btn-secondary" data-action="open-donations-modal">
+        Donations
+      </button>
+    </div>
+    <p style="max-width:740px; font-size:0.78rem; line-height:1.55; color:var(--text-muted); margin:0;">
+      <strong>Big Book Sponsorship Workstation</strong> (stepwork.online) is a free, private, local-first 12-Step recovery companion designed for sponsors and sponsees working the Big Book of Alcoholics Anonymous. Complete Step 1 through Step 12 worksheets, Big Book reading assignments, structured Step 4 moral inventory (resentments, turnarounds, fears, and sex conduct), and a Step 8–9 amends ledger—all saved directly on your device with optional AES-256-GCM encrypted sponsor updates, sobriety counter milestones, and Word (.docx) exports.
+    </p>
   </footer>
 
   <div id="appModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
