@@ -399,6 +399,18 @@
 
   <main id="appWorkspace"></main>
 
+  <footer style="max-width:1060px; margin:0 auto; padding:1.25rem 1.25rem 2.25rem; text-align:center; display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem;">
+    <button type="button" class="btn btn-secondary" data-action="open-companion-apps-modal">
+      Companion Apps
+    </button>
+    <button type="button" class="btn btn-secondary" data-action="open-book-links-modal">
+      Read Our Book
+    </button>
+    <button type="button" class="btn btn-secondary" data-action="open-donations-modal">
+      Donations
+    </button>
+  </footer>
+
   <div id="appModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div id="appModalCard" class="modal-card"></div>
   </div>
@@ -2144,7 +2156,96 @@
 
       function openBackupModal() {
         const exportObj = { app: "BigBookSponsorshipCompanion", exportedAt: new Date().toISOString(), role: deviceRole, sponseeState: localStorage.getItem(STORAGE_KEY_SPONSEE) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSEE)) : null, sponsorState: localStorage.getItem(STORAGE_KEY_SPONSOR) ? JSON.parse(localStorage.getItem(STORAGE_KEY_SPONSOR)) : null };
-        openModal(`<div class="modal-head"><h3>Local Backup &amp; Restore</h3><button type="button" class="btn btn-secondary" data-action="close-modal">Close</button></div><div class="modal-row"><button type="button" class="btn btn-primary" data-action="download-backup-json">Download Full Backup (.json)</button><label class="btn btn-secondary" style="cursor:pointer;">Restore from Backup (.json)<input type="file" accept=".json" data-action="restore-backup-json" style="display:none;" /></label></div><textarea class="input-control" rows="4" readonly>${escapeHtml(JSON.stringify(exportObj, null, 2))}</textarea>`);
+        openModal(`
+          <div class="modal-head"><h3>Local Backup &amp; Restore</h3><button type="button" class="btn btn-secondary" data-action="close-modal">Close</button></div>
+          <div class="modal-row"><button type="button" class="btn btn-primary" data-action="download-backup-json">Download Full Backup (.json)</button><label class="btn btn-secondary" style="cursor:pointer;">Restore from Backup (.json)<input type="file" accept=".json" data-action="restore-backup-json" style="display:none;" /></label></div>
+          <textarea class="input-control" rows="4" readonly>${escapeHtml(JSON.stringify(exportObj, null, 2))}</textarea>
+        `);
+      }
+
+      function openCompanionAppsModal() {
+        openModal(`
+          <div class="modal-head">
+            <h3>Helpful Companion Apps</h3>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
+          </div>
+          <div class="modal-section">
+            <p style="font-size:0.86rem; color:var(--text-muted);">
+              Looking for more free recovery resources? Explore our other tools.
+            </p>
+            <div class="modal-row">
+              <button type="button" class="btn btn-secondary" style="flex:1; min-width:160px;" data-action="open-external-link-prompt" data-url="https://dailyrecoveryreadings.online/" data-label="Daily Recovery Readings">
+                Daily Recovery Readings
+              </button>
+              <span class="btn btn-secondary" aria-disabled="true" style="flex:1; min-width:160px; opacity:0.65; cursor:default;">
+                Amends Helper (Coming Soon!)
+              </span>
+            </div>
+          </div>
+        `);
+      }
+
+      function openBookLinksModal() {
+        openModal(`
+          <div class="modal-head">
+            <h3>The Blank Page Companion</h3>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
+          </div>
+          <div class="modal-section">
+            <p style="font-size:0.86rem; color:var(--text-muted);">
+              Written to walk alongside the Big Book, this personal companion guide offers thoughtful space for reflection, notes, and working the steps at your own pace.
+            </p>
+            <div class="modal-row">
+              <span class="btn btn-secondary" aria-disabled="true" style="flex:1; min-width:160px; opacity:0.65; cursor:default;">
+                Order Print Edition (Coming Soon!)
+              </span>
+              <span class="btn btn-secondary" aria-disabled="true" style="flex:1; min-width:160px; opacity:0.65; cursor:default;">
+                Digital Edition (eBook) (Coming Soon!)
+              </span>
+            </div>
+          </div>
+        `);
+      }
+
+      function openDonationsModal() {
+        openModal(`
+          <div class="modal-head">
+            <h3>Support This Project</h3>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Close</button>
+          </div>
+          <div class="modal-section">
+            <p style="font-size:0.86rem; color:var(--text-muted);">
+              If this free, local-first companion has been helpful in your recovery or sponsorship work, consider supporting ongoing development.
+            </p>
+            <div class="modal-row">
+              <button type="button" class="btn btn-primary" style="width:100%;" data-action="open-external-link-prompt" data-url="https://buymeacoffee.com/YOUR_USERNAME" data-label="Support This Project (Buy Me a Coffee)">
+                Support This Project (Buy Me a Coffee)
+              </button>
+            </div>
+          </div>
+        `);
+      }
+
+      function openExternalLinkPrompt(url, label) {
+        openModal(`
+          <div class="modal-head">
+            <h3>Open ${escapeHtml(label || "Link")}</h3>
+            <button type="button" class="btn btn-secondary" data-action="close-modal">Cancel</button>
+          </div>
+          <div class="modal-section">
+            <p style="font-size:0.88rem; color:var(--text-muted);">
+              Would you like to open <strong>${escapeHtml(label || url)}</strong> in a new tab or in the same tab?
+            </p>
+            <div class="modal-row" style="margin-top:0.35rem;">
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none; flex:1; min-width:150px;" data-action="close-modal">
+                Open in New Tab
+              </a>
+              <a href="${escapeHtml(url)}" target="_self" class="btn btn-secondary" style="text-decoration:none; flex:1; min-width:150px;">
+                Open in Same Tab
+              </a>
+            </div>
+          </div>
+        `);
       }
 
       function openInstallModal() {
@@ -2288,10 +2389,11 @@
         if (action === "open-pairing-modal") { openPairingModal(); return; }
         if (action === "open-display-modal") { openDisplayModal(); return; }
         if (action === "open-backup-modal") { openBackupModal(); return; }
-        if (action === "set-theme-pref") {
-          displayPrefs.theme = target.getAttribute("data-theme") || "light";
-          saveDisplayPrefs();
-          openDisplayModal();
+        if (action === "open-companion-apps-modal") { openCompanionAppsModal(); return; }
+        if (action === "open-book-links-modal") { openBookLinksModal(); return; }
+        if (action === "open-donations-modal") { openDonationsModal(); return; }
+        if (action === "open-external-link-prompt") {
+          openExternalLinkPrompt(target.getAttribute("data-url"), target.getAttribute("data-label"));
           return;
         }
         if (action === "set-font-pref") {
